@@ -14,7 +14,7 @@
 // Token counts for tool results are estimated at 4 characters per token and labelled so.
 // Cost uses list prices per model, with cache write and cache read rates applied.
 
-import { readdirSync, readFileSync, statSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, statSync, existsSync, realpathSync } from 'node:fs';
 import { join, basename, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { fileURLToPath } from 'node:url';
@@ -341,7 +341,10 @@ export function format(r) {
 }
 function shortPath(p) { p = String(p).replace(/\\/g, '/'); return p.length > 50 ? '…' + p.slice(-49) : p; }
 
-const isMain = process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1]);
+// Compare real paths: when the script is reached through a symlink or junction (~/.claude/skills/<name>),
+// import.meta.url is the resolved target while argv[1] is the link, and a plain string compare says "not main".
+const samePath = (a, b) => { try { return realpathSync(a) === realpathSync(b); } catch { return a === b; } };
+const isMain = process.argv[1] && samePath(fileURLToPath(import.meta.url), resolve(process.argv[1]));
 if (isMain) {
   const args = process.argv.slice(2);
   const flag = (k) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : undefined; };
