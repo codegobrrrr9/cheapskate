@@ -12,8 +12,8 @@ Eleven frugality rules the agent follows while it works, and a meter that reads 
 
 </div>
 
-> Want all 5 rule sets (CLAUDE.md for Claude Code/Codex/Cursor), .env Read protection (settings.json), 15 one-job prompts, and a 10-minute install in one folder?<br>
-> Guides: [ccpackbyneil.vercel.app](https://ccpackbyneil.vercel.app/) · Pack ($12): [neilxbt.gumroad.com/l/claude-code-setup-pack](https://neilxbt.gumroad.com/l/claude-code-setup-pack)
+> **Free Browser Tool:** Drop a local Claude Code `.jsonl` session log to see written vs. re-read tokens, `>60m` cold cache misses, and auto-block bloat files in `settings.json` (100% client-side, zero uploads): [Agent Doctor by Neil](https://agentdoctor.vercel.app/#xray)<br>
+> Guide: [Why Did I Hit My Claude Code Weekly Limit?](https://agentdoctor.vercel.app/claude-code-weekly-limit-jsonl-xray.html) · Notes: [neilxbt.substack.com](https://neilxbt.substack.com/)
 
 ## Install
 
